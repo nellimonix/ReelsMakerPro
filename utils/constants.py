@@ -1,5 +1,21 @@
+import sys
+from pathlib import Path
+
+
+def _load_app_version() -> str:
+    project_root = Path(getattr(sys, '_MEIPASS', Path(__file__).resolve().parents[1]))
+    version_path = project_root / 'resources' / 'version.txt'
+
+    try:
+        version = version_path.read_text(encoding='utf-8').strip()
+    except (OSError, UnicodeError):
+        return '1.1.2'
+
+    return version or '1.1.2'
+
+
 APP_NAME = "ReelsMaker Pro [mod by llimonix]"
-APP_VERSION = "1.1.1"
+APP_VERSION = _load_app_version()
 LOG_FILE = "app.log"
 FFMPEG_EXE_PATH = "bin/ffmpeg.exe"
 YTDLP_EXE_PATH = "bin/yt-dlp.exe"

@@ -1,6 +1,11 @@
 import sys
 import os
 import ctypes
+
+from utils.torch_compat import preload_torch_runtime
+
+preload_torch_runtime()
+
 from PyQt5.QtWidgets import QApplication
 from PyQt5.QtGui import QIcon
 import logging
@@ -61,4 +66,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    
