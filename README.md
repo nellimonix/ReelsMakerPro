@@ -1,7 +1,10 @@
 <div align="center">
   <h1>ReelsMakerPro</h1>
-  <p>Windows-приложение для пакетной обработки вертикальных видео, генерации субтитров и публикации на YouTube.</p>
+</div>
 
+![Интерфейс ReelsMakerPro](resources/banner.png)
+
+<div align="center">
   <p>
     <a href="https://github.com/nellimonix/ReelsMakerPro/releases/latest"><img alt="Последний релиз" src="https://img.shields.io/github/v/release/nellimonix/ReelsMakerPro?sort=semver&display_name=tag&style=flat-square&logo=github"></a>
     <a href="https://github.com/nellimonix/ReelsMakerPro/actions/workflows/tests.yml"><img alt="Тесты" src="https://github.com/nellimonix/ReelsMakerPro/actions/workflows/tests.yml/badge.svg?branch=main&event=push"></a>
@@ -14,9 +17,21 @@
     <img alt="Windows 10 и 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=flat-square&logo=windows11&logoColor=white">
     <a href="https://github.com/nellimonix/ReelsMakerPro/stargazers"><img alt="Звёзды GitHub" src="https://img.shields.io/github/stars/nellimonix/ReelsMakerPro?style=flat-square&logo=github"></a>
   </p>
+  <p>Windows-приложение для пакетной обработки вертикальных видео, генерации субтитров и публикации на YouTube.</p>
+  <p>
+    <a href="#возможности">Возможности</a> ·
+    <a href="#быстрый-старт">Быстрый старт</a> ·
+    <a href="#системные-требования">Требования</a> ·
+    <a href="#youtube-api">YouTube API</a> ·
+    <a href="#диагностика">Диагностика</a>
+    <br>
+    <a href="#запуск-из-исходного-кода">Запуск из кода</a> ·
+    <a href="#тесты">Тесты</a> ·
+    <a href="#сборка-exe">Сборка EXE</a> ·
+    <a href="#структура-проекта">Структура</a> ·
+    <a href="#автоматические-релизы">Релизы</a>
+  </p>
 </div>
-
-![Интерфейс ReelsMakerPro](resources/banner.png)
 
 ## Возможности
 
