@@ -1,73 +1,87 @@
-**Руководство по настройке загрузки видео на YouTube**
+<div align="center">
+  <h1>YouTube upload setup</h1>
+  <p><strong>English</strong> · <a href="instruction_RU.md">Русский</a></p>
+</div>
 
-Чтобы использовать функцию автоматической загрузки видео, вам необходимо получить
-собственный ключ API от Google. Это бесплатно и обеспечивает безопасность вашего канала.
-Следуйте этой инструкции шаг за шагом.
+ReelsMakerPro needs your own Google OAuth desktop client to upload videos to a YouTube channel. Creating the client is free. Your Google password is never shared with ReelsMakerPro; authorization takes place in the system browser through OAuth 2.0.
 
-**Шаг 1: Переход в Google Cloud Console**
+> [!CAUTION]
+> Never publish or commit the downloaded client secrets JSON file, OAuth tokens, or files from `config/credentials/`. The repository already excludes `config/` from Git.
 
-1. Откройте браузер и перейдите по ссылке: https://console.cloud.google.com/
-2. Войдите в тот Google-аккаунт, на котором находится ваш YouTube-канал.
+## 1. Create or select a Google Cloud project
 
-**Шаг 2: Создание нового проекта**
+1. Open the [Google Cloud Console](https://console.cloud.google.com/).
+2. Sign in with the Google account associated with your YouTube channel.
+3. Open the project selector at the top of the page.
+4. Select an existing project or choose **New project**, enter a name such as `ReelsMakerPro Uploader`, and create it.
 
-1. В верхней части страницы нажмите на выпадающий список проектов (рядом с
-логотипом Google Cloud).
-2. В открывшемся окне нажмите кнопку **"NEW PROJECT"**.
-3. Придумайте имя для проекта, например, My Reels Uploader, и нажмите **"CREATE"**.
+## 2. Enable YouTube Data API v3
 
-**Шаг 3: Включение YouTube Data API**
+1. Make sure the correct project is selected.
+2. Open **APIs & Services → Library**.
+3. Search for **YouTube Data API v3**.
+4. Open it and select **Enable**.
 
-1. Убедитесь, что выбран ваш новый проект.
-2. В меню слева (или через строку поиска сверху) найдите раздел **"APIs & Services"** ->
-**"Library"** (API и сервисы -> Библиотека).
-3. В строке поиска введите YouTube Data API v3 и нажмите Enter.
-4. В результатах поиска выберите **"YouTube Data API v3"** и нажмите синюю кнопку
-**"ENABLE"** (ВКЛЮЧИТЬ).
+Google's current overview of this requirement is available in the [YouTube Data API getting-started guide](https://developers.google.com/youtube/v3/getting-started).
 
-**Шаг 4: Настройка экрана согласия (OAuth consent screen)**
+## 3. Configure the OAuth consent screen
 
-Это обязательный шаг перед созданием ключа.
-1. В меню слева перейдите в **"APIs & Services"** -> **"OAuth consent screen"**.
-2. Выберите тип пользователя **"External"** (Внешний) и нажмите **"CREATE"**.
-3. На следующей странице заполните **обязательные поля** :
-o **App name:** Придумайте имя, например, ReelsMaker Pro Uploader.
-o **User support email:** Выберите ваш email из списка.
-o **Developer contact information:** В самом низу страницы введите ваш email еще
-раз.
-4. Нажмите **"SAVE AND CONTINUE"**.
-5. На следующей странице ("Scopes" / "Области") ничего не меняйте, просто нажмите
-    **"SAVE AND CONTINUE"**.
-6. На странице **"Test users"** (Тестовые пользователи) нажмите **"+ ADD USERS"**. Введите
-    адрес той же самой Google-почты, с которой вы работаете. **Это критически важный**
-    **шаг!** Если вы не добавите себя в тестовые пользователи, войти не получится. Нажмите
-    **"ADD"**.
-7. Нажмите **"SAVE AND CONTINUE"** , а затем **"BACK TO DASHBOARD"**.
+Depending on the current Google Cloud interface, this section may appear as **Google Auth Platform** or **APIs & Services → OAuth consent screen**.
 
-**Шаг 5: Создание и скачивание ключа**
+1. Open **Google Auth Platform** and select **Get started** if the project has not been configured yet.
+2. Enter an application name such as `ReelsMakerPro Uploader`.
+3. Select your email for **User support email** and enter a **Developer contact email**.
+4. Choose the audience:
+   - **External** for a normal personal Google account;
+   - **Internal** only when the project belongs to a Google Workspace organization and every user is inside that organization.
+5. Finish creating the app configuration.
+6. Open **Data Access**, choose **Add or remove scopes**, and add the YouTube scope used by ReelsMakerPro:
 
-1. Теперь в меню слева перейдите в **"APIs & Services"** -> **"Credentials"** (Учетные данные).
-2. Нажмите на кнопку **"+ CREATE CREDENTIALS"** (СОЗДАТЬ УЧЕТНЫЕ ДАННЫЕ) вверху
-страницы и выберите **"OAuth client ID"**.
-3. В выпадающем списке **"Application type"** выберите **"Desktop app"** (Компьютерное
-приложение).
-4. Можете оставить имя по умолчанию и нажать **"CREATE"**.
-5. Появится окно с вашими данными. Нажмите кнопку **"DOWNLOAD JSON"**. Браузер
-скачает файл с длинным названием, примерно таким:
-client_secret_...несколько_цифр...json.
+   ```text
+   https://www.googleapis.com/auth/youtube
+   ```
 
-**Шаг 6: Размещение файла ключа**
+7. If the publishing status is **Testing**, open **Audience → Test users** and add the Google account that will upload videos.
 
-Это финальный и самый главный шаг.
-1. Найдите папку, в которой находится запущенное приложение (ReelsMaker Pro.exe).
-2. Рядом с .exe файлом создайте папку с названием config.
-3. Внутри папки config создайте еще одну папку с названием client_secrets.
-4. Переместите скачанный на предыдущем шаге .json файл в эту папку:
-config/client_secrets/.
+Testing-mode authorizations can expire after seven days. If Google asks you to sign in again later, repeat the authorization from ReelsMakerPro. See Google's [test-user documentation](https://support.google.com/cloud/answer/15549945).
 
-**Готово!** Теперь вы можете запустить ReelsMaker Pro, перейти в раздел "Загрузка на YouTube",
-добавить аккаунт, и программа использует ваш ключ для безопасного входа и загрузки
-видео. При первом входе откроется окно браузера, где вам нужно будет разрешить доступ
-для вашего приложения.
+## 4. Create a desktop OAuth client
 
+1. Open **Google Auth Platform → Clients**. In the older interface, use **APIs & Services → Credentials**.
+2. Select **Create client** or **Create credentials → OAuth client ID**.
+3. Choose **Desktop app** as the application type.
+4. Enter a recognizable name and create the client.
+5. Download the JSON file. Its name usually starts with `client_secret_`.
 
+Use an OAuth client ID, not a regular API key. Uploading to a channel requires access to private user data and therefore OAuth authorization. Google describes this distinction in its [authorization credentials guide](https://developers.google.com/youtube/registering_an_application).
+
+## 5. Place the client secrets file
+
+Create this structure next to the EXE, or in the repository root when running from source:
+
+```text
+config/
+└── client_secrets/
+    └── client_secret_....json
+```
+
+Only one client secrets JSON file should be present in `config/client_secrets/`.
+
+## 6. Connect the account
+
+1. Start ReelsMakerPro.
+2. Open the **YouTube Upload** section.
+3. Add an account and complete authorization in the browser window that opens.
+4. Review the requested access and allow it only if the project and application name match the client you created.
+
+After authorization, ReelsMakerPro stores the OAuth credentials locally in `config/credentials/` and can upload videos without asking for your Google password.
+
+## Troubleshooting
+
+- **Access blocked or app not verified:** confirm that the account is listed under **Audience → Test users**.
+- **YouTube API has not been used:** verify that **YouTube Data API v3** is enabled in the selected project.
+- **No client secrets file found:** confirm the exact `config/client_secrets/*.json` structure and start the application from the same directory.
+- **Wrong Google account:** remove the account from ReelsMakerPro and authorize again with the account that owns the channel.
+- **Authorization expired:** testing-mode authorization may expire after seven days; connect the account again.
+
+For application-specific problems, use the repository's [support options](SUPPORT.md). Do not attach credential files or tokens to public issues.

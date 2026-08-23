@@ -1,74 +1,75 @@
 <div align="center">
   <h1>ReelsMakerPro</h1>
+  <p><strong>English</strong> · <a href="README_RU.md">Русский</a></p>
 </div>
 
-![Интерфейс ReelsMakerPro](resources/banner.png)
+![ReelsMakerPro interface](resources/banner.png)
 
 <div align="center">
   <p>
-    <a href="https://github.com/nellimonix/ReelsMakerPro/releases/latest"><img alt="Последний релиз" src="https://img.shields.io/github/v/release/nellimonix/ReelsMakerPro?sort=semver&display_name=tag&style=flat-square&logo=github"></a>
-    <a href="https://github.com/nellimonix/ReelsMakerPro/actions/workflows/tests.yml"><img alt="Тесты" src="https://github.com/nellimonix/ReelsMakerPro/actions/workflows/tests.yml/badge.svg?branch=main&event=push"></a>
-    <a href="https://github.com/nellimonix/ReelsMakerPro/actions/workflows/release.yml"><img alt="Сборка релиза" src="https://github.com/nellimonix/ReelsMakerPro/actions/workflows/release.yml/badge.svg?event=push"></a>
+    <a href="https://github.com/nellimonix/ReelsMakerPro/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/nellimonix/ReelsMakerPro?sort=semver&display_name=tag&style=flat-square&logo=github"></a>
+    <a href="https://github.com/nellimonix/ReelsMakerPro/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/nellimonix/ReelsMakerPro/actions/workflows/tests.yml/badge.svg?branch=main&event=push"></a>
+    <a href="https://github.com/nellimonix/ReelsMakerPro/actions/workflows/release.yml"><img alt="Release build" src="https://github.com/nellimonix/ReelsMakerPro/actions/workflows/release.yml/badge.svg?event=push"></a>
   </p>
   <p>
-    <a href="https://github.com/nellimonix/ReelsMakerPro/releases"><img alt="Количество скачиваний" src="https://img.shields.io/github/downloads/nellimonix/ReelsMakerPro/total?style=flat-square&logo=github&label=downloads"></a>
-    <a href="https://github.com/nellimonix/ReelsMakerPro/blob/main/LICENSE"><img alt="Лицензия" src="https://img.shields.io/github/license/nellimonix/ReelsMakerPro?style=flat-square"></a>
+    <a href="https://github.com/nellimonix/ReelsMakerPro/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/nellimonix/ReelsMakerPro/total?style=flat-square&logo=github&label=downloads"></a>
+    <a href="https://github.com/nellimonix/ReelsMakerPro/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/github/license/nellimonix/ReelsMakerPro?style=flat-square"></a>
     <img alt="Python 3.11" src="https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white">
-    <img alt="Windows 10 и 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=flat-square&logo=windows11&logoColor=white">
-    <a href="https://github.com/nellimonix/ReelsMakerPro/stargazers"><img alt="Звёзды GitHub" src="https://img.shields.io/github/stars/nellimonix/ReelsMakerPro?style=flat-square&logo=github"></a>
+    <img alt="Windows 10 and 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=flat-square&logo=windows11&logoColor=white">
+    <a href="https://github.com/nellimonix/ReelsMakerPro/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/nellimonix/ReelsMakerPro?style=flat-square&logo=github"></a>
   </p>
-  <p>Windows-приложение для пакетной обработки вертикальных видео, генерации субтитров и публикации на YouTube.</p>
+  <p>A Windows desktop application for batch-processing vertical videos, generating subtitles, and publishing to YouTube.</p>
   <p>
-    <a href="#возможности">Возможности</a> ·
-    <a href="#быстрый-старт">Быстрый старт</a> ·
-    <a href="#системные-требования">Требования</a> ·
+    <a href="#features">Features</a> ·
+    <a href="#quick-start">Quick start</a> ·
+    <a href="#system-requirements">Requirements</a> ·
     <a href="#youtube-api">YouTube API</a> ·
-    <a href="#диагностика">Диагностика</a>
+    <a href="#troubleshooting">Troubleshooting</a>
     <br>
-    <a href="#запуск-из-исходного-кода">Запуск из кода</a> ·
-    <a href="#тесты">Тесты</a> ·
-    <a href="#сборка-exe">Сборка EXE</a> ·
-    <a href="#структура-проекта">Структура</a> ·
-    <a href="#автоматические-релизы">Релизы</a>
+    <a href="#running-from-source">Run from source</a> ·
+    <a href="#tests">Tests</a> ·
+    <a href="#building-an-exe">Build an EXE</a> ·
+    <a href="#project-structure">Structure</a> ·
+    <a href="#automated-releases">Releases</a>
   </p>
 </div>
 
-## Возможности
+## Features
 
-- пакетная обработка видео и подготовка формата Reels/TikTok `1080×1920`;
-- фильтры, цветокоррекция, обрезка, масштабирование, размытие фона и оверлеи;
-- изменение скорости, зум-эффекты, управление аудиодорожками и очистка метаданных;
-- импорт SRT и автоматическая генерация субтитров через Whisper;
-- скачивание видео через yt-dlp;
-- генерация заголовков, описаний и тегов;
-- загрузка роликов и плейлистов через YouTube API.
+- Batch video processing and Reels/TikTok output at `1080×1920`.
+- Filters, color correction, cropping, scaling, blurred backgrounds, and overlays.
+- Speed controls, zoom effects, audio mixing, and metadata removal.
+- SRT import and automatic subtitle generation with Whisper.
+- Video downloads through yt-dlp.
+- AI-assisted title, description, and tag generation.
+- YouTube uploads, playlists, privacy controls, and scheduling.
 
-## Быстрый старт
+## Quick start
 
-1. Откройте страницу [последнего релиза](https://github.com/nellimonix/ReelsMakerPro/releases/latest).
-2. Скачайте подходящий EXE:
+1. Open the [latest release](https://github.com/nellimonix/ReelsMakerPro/releases/latest).
+2. Download the appropriate EXE:
 
-   | Вариант | Для чего подходит | Внешние инструменты |
+   | Variant | Recommended use | External tools |
    |---|---|---|
-   | `packed.exe` | Обычный запуск — рекомендуемый вариант | FFmpeg, FFprobe и yt-dlp уже внутри |
-   | `external.exe` | Меньший EXE и собственные версии инструментов | Нужны FFmpeg, FFprobe и yt-dlp в `PATH` |
-   | `debug_packed.exe` | Диагностика со встроенными инструментами | Уже внутри, открывается консоль |
-   | `debug_external.exe` | Диагностика внешнего окружения | Нужны инструменты в `PATH`, открывается консоль |
+   | `packed.exe` | Normal use — recommended | FFmpeg, FFprobe, and yt-dlp are included |
+   | `external.exe` | Smaller EXE with your own tool versions | FFmpeg, FFprobe, and yt-dlp must be in `PATH` |
+   | `debug_packed.exe` | Diagnostics with bundled tools | Tools are included; a console window is shown |
+   | `debug_external.exe` | Diagnostics for an external toolchain | Tools must be in `PATH`; a console window is shown |
 
-3. Запустите EXE. Установка приложения не требуется.
+3. Run the EXE. No installation is required.
 
-При первом использовании Whisper выбранная модель загружается автоматически. Для моделей `medium` и `large` потребуется заметно больше памяти, места на диске и времени обработки; для начала лучше использовать `tiny` или `base`.
+Whisper downloads the selected model on first use. The `medium` and `large` models require substantially more memory, disk space, and processing time; start with `tiny` or `base`.
 
-## Системные требования
+## System requirements
 
-| Компонент | Требование |
+| Component | Requirement |
 |---|---|
-| ОС | Windows 10/11 x64 |
-| Интернет | Нужен для загрузки Whisper-моделей, скачивания видео и работы с YouTube API |
-| FFmpeg и yt-dlp | Уже включены в `packed`; для `external` и запуска из кода должны быть доступны в `PATH` |
-| Python | Версия 3.11 нужна только для запуска из исходного кода |
+| Operating system | Windows 10/11 x64 |
+| Internet access | Required for Whisper model downloads, online video downloads, and the YouTube API |
+| FFmpeg and yt-dlp | Included in `packed`; required in `PATH` for `external` and source runs |
+| Python | Version 3.11, only when running from source |
 
-Проверка внешних инструментов:
+Check external tools with:
 
 ```powershell
 ffmpeg -version
@@ -76,11 +77,11 @@ ffprobe -version
 yt-dlp --version
 ```
 
-## Запуск из исходного кода
+## Running from source
 
-Команды ниже рассчитаны на Windows PowerShell. Запускайте приложение из корня репозитория — от этого каталога разрешаются пути к ресурсам и конфигурации.
+The commands below target Windows PowerShell. Run the application from the repository root because resources and configuration paths are resolved from that directory.
 
-### 1. Клонирование и виртуальное окружение
+### 1. Clone and create a virtual environment
 
 ```powershell
 git clone https://github.com/nellimonix/ReelsMakerPro.git
@@ -90,25 +91,25 @@ py -3.11 -m venv .venv
 python -m pip install --upgrade pip
 ```
 
-### 2. Установка Python-зависимостей
+### 2. Install Python dependencies
 
-CPU-конфигурация совпадает с официальной release-сборкой:
+The CPU configuration below matches the official release build:
 
 ```powershell
 python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
 python -m pip install --requirement requirements.txt
 ```
 
-Для CUDA используйте команду из [конфигуратора PyTorch](https://pytorch.org/get-started/locally/), совместимую с Python 3.11, вместо установки CPU-версии.
+For CUDA, use a Python 3.11-compatible command from the [PyTorch installation selector](https://pytorch.org/get-started/locally/) instead of installing the CPU build.
 
-### 3. Проверка окружения и запуск
+### 3. Validate and run
 
 ```powershell
 python -c "from utils.torch_compat import preload_torch_runtime; preload_torch_runtime(); from PyQt5.QtWidgets import QApplication; import torch; print(torch.__version__)"
 python main.py
 ```
 
-Если PowerShell запрещает активацию виртуального окружения, для текущего окна можно выполнить:
+If PowerShell blocks virtual environment activation, allow it for the current window:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
@@ -116,22 +117,22 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 
 ## YouTube API
 
-Для загрузки видео требуется OAuth-клиент Google и файл client secrets. Пошаговая настройка описана в [инструкции по YouTube API](instruction.md). Каталог `config/` содержит локальные учётные данные и исключён из Git.
+YouTube uploads require a Google OAuth desktop client and its client secrets JSON file. Follow the [YouTube API setup guide](instruction.md). The local `config/` directory contains credentials and is excluded from Git.
 
-## Тесты
+## Tests
 
-Локальный запуск unit-тестов и проверки синтаксиса:
+Run the unit tests and syntax checks locally:
 
 ```powershell
 python -m unittest discover -s tests -v
 python -m compileall -q main.py ui uploader_core uploader_ui utils workers scripts
 ```
 
-Workflow `Tests` выполняет эти проверки для каждого push в `main` и каждого pull request. Release workflow дополнительно проверяет импорт PyTorch после PyQt и наличие `c10.dll` внутри каждого EXE.
+The `Tests` workflow runs these checks for every push to `main` and every pull request. The release workflow additionally verifies importing PyTorch after PyQt and checks that `c10.dll` is present in every EXE.
 
-## Сборка EXE
+## Building an EXE
 
-Используйте тот же PowerShell-скрипт, который запускается в GitHub Actions:
+Use the same PowerShell script as GitHub Actions:
 
 ```powershell
 python -m pip install --requirement requirements-build.txt
@@ -139,9 +140,9 @@ $version = (Get-Content .\resources\version.txt -Raw).Trim()
 .\scripts\build_release.ps1 -Variant external -Version $version
 ```
 
-Результат появится в `release-assets/`. Доступные значения `-Variant`: `packed`, `external`, `debug_packed`, `debug_external`.
+The result is written to `release-assets/`. Valid `-Variant` values are `packed`, `external`, `debug_packed`, and `debug_external`.
 
-Для `packed` и `debug_packed` заранее создайте каталог `bin/` и положите в него:
+For `packed` and `debug_packed`, create `bin/` first and add:
 
 ```text
 bin/
@@ -150,37 +151,40 @@ bin/
 └── yt-dlp.exe
 ```
 
-## Структура проекта
+## Project structure
 
-| Путь | Назначение |
+| Path | Purpose |
 |---|---|
-| `main.py` | Точка входа и инициализация приложения |
-| `ui/` | Главное окно и элементы интерфейса |
-| `workers/` | Фоновая обработка видео |
-| `utils/` | FFmpeg, Whisper, пути, файлы и общие константы |
-| `uploader_core/` | Авторизация, конфигурация и логика YouTube API |
-| `uploader_ui/` | Интерфейс загрузки на YouTube |
-| `resources/` | Иконки, баннер, темы и версия приложения |
-| `scripts/` | Локальная сборка и генерация release notes |
-| `tests/` | Unit-тесты генератора release notes |
-| `.github/workflows/` | Автоматические тесты и публикация релизов |
+| `main.py` | Application entry point and initialization |
+| `ui/` | Main window and interface components |
+| `workers/` | Background video processing |
+| `utils/` | FFmpeg, Whisper, paths, files, and shared constants |
+| `uploader_core/` | Authentication, configuration, and YouTube API logic |
+| `uploader_ui/` | YouTube upload interface |
+| `resources/` | Icons, banner, themes, and application version |
+| `scripts/` | Local build and release-note generation |
+| `tests/` | Unit tests |
+| `.github/workflows/` | Automated tests and release publication |
 
-## Автоматические релизы
+## Automated releases
 
-Push SemVer-тега вида `1.2.0` или `v1.2.0` запускает сборку четырёх вариантов приложения. Workflow проверяет импорты, содержимое PyInstaller-архива, формирует таблицы изменений и контрибьюторов, а затем публикует GitHub Release.
+Pushing a SemVer tag such as `1.2.0` or `v1.2.0` builds all four application variants. The workflow validates imports and PyInstaller contents, generates change and contributor tables, and publishes a GitHub Release.
 
 ```powershell
 git tag 1.2.0
 git push origin 1.2.0
 ```
 
-## Диагностика
+## Troubleshooting
 
-- `WinError 1114` или ошибка `c10.dll`: установите последнюю версию приложения; актуальные сборки предварительно загружают Torch runtime до PyQt и проверяют DLL при упаковке.
-- Не найден FFmpeg или yt-dlp: используйте `packed.exe` либо добавьте инструменты в `PATH` и перезапустите терминал.
-- Whisper долго запускается: первый запуск включает загрузку модели; выберите `tiny` или `base` для быстрой проверки.
-- Для подробного лога используйте соответствующий `debug_*.exe` и приложите вывод консоли к [новому Issue](https://github.com/nellimonix/ReelsMakerPro/issues/new).
+- `WinError 1114` or a `c10.dll` error: install the latest release. Current builds preload the Torch runtime before PyQt and validate the DLL during packaging.
+- FFmpeg or yt-dlp is missing: use `packed.exe`, or add the external tools to `PATH` and restart the terminal.
+- Whisper takes a long time to start: the first run downloads a model; use `tiny` or `base` for a quick check.
+- For detailed logs, run the matching `debug_*.exe` and attach the console output to a [bug report](https://github.com/nellimonix/ReelsMakerPro/issues/new/choose).
 
-## Лицензия и поддержка
+## Contributing, security, and support
 
-Проект распространяется по лицензии [MIT](LICENSE). Ошибки и предложения можно оставить в [GitHub Issues](https://github.com/nellimonix/ReelsMakerPro/issues).
+- Read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting a pull request.
+- Use [SUPPORT.md](SUPPORT.md) to choose between Discussions and Issues.
+- Report vulnerabilities privately according to [SECURITY.md](SECURITY.md).
+- This project is distributed under the [MIT License](LICENSE).
