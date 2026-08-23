@@ -9,9 +9,9 @@ def _load_app_version() -> str:
     try:
         version = version_path.read_text(encoding='utf-8').strip()
     except (OSError, UnicodeError):
-        return '1.1.2'
+        return '1.1.3'
 
-    return version or '1.1.2'
+    return version or '1.1.3'
 
 
 APP_NAME = "ReelsMaker Pro [mod by llimonix]"
