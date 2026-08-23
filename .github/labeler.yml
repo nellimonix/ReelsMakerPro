@@ -1,0 +1,50 @@
+area:documentation:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "**/*.md"
+
+area:ui:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "ui/**"
+          - "uploader_ui/**"
+
+area:youtube:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "uploader_core/**"
+          - "uploader_ui/**"
+          - "utils/youtube_utils.py"
+
+area:whisper:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "utils/subtitle_utils.py"
+          - "utils/torch_compat.py"
+          - "workers/worker.py"
+
+area:ffmpeg:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "utils/ffmpeg_utils.py"
+          - "utils/path_utils.py"
+          - "workers/worker.py"
+
+area:packaging:
+  - changed-files:
+      - any-glob-to-any-file:
+          - ".github/workflows/**"
+          - "scripts/build_release.ps1"
+          - "requirements-build.txt"
+
+dependencies:
+  - changed-files:
+      - any-glob-to-any-file:
+          - ".github/dependabot.yml"
+          - "requirements*.txt"
+
+tests:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "tests/**"
+          - ".github/workflows/tests.yml"

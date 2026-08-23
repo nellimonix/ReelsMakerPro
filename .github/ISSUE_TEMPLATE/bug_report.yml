@@ -1,0 +1,112 @@
+name: Application bug
+description: Report a reproducible problem in ReelsMakerPro.
+title: "[Bug]: "
+labels:
+  - bug
+  - needs-triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a problem. Complete the required fields and remove credentials, tokens, private paths, and personal data from logs.
+
+  - type: input
+    id: version
+    attributes:
+      label: ReelsMakerPro version
+      description: The version shown in the application title or release filename.
+      placeholder: "Example: 1.1.4"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: distribution
+    attributes:
+      label: Distribution
+      options:
+        - packed.exe
+        - external.exe
+        - debug_packed.exe
+        - debug_external.exe
+        - Running from source
+    validations:
+      required: true
+
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Windows version
+      options:
+        - Windows 11
+        - Windows 10
+        - Windows Server
+        - Other or unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - Video processing / FFmpeg
+        - Whisper / subtitles
+        - Video download / yt-dlp
+        - YouTube upload / OAuth
+        - User interface
+        - Startup / packaging
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      description: Describe the smallest reliable sequence that triggers the problem.
+      placeholder: |
+        1. Open...
+        2. Select...
+        3. Click...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include the full error text and screenshots when useful.
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Paste output from the matching debug build or crash_log.log after removing secrets and personal data.
+      render: shell
+
+  - type: textarea
+    id: media
+    attributes:
+      label: Sample media
+      description: Attach a minimal non-private sample or provide its technical properties when the issue depends on a specific file.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-submission checks
+      options:
+        - label: I reproduced the problem with the latest available release.
+          required: true
+        - label: I searched existing issues for a duplicate.
+          required: true
+        - label: I removed OAuth tokens, client secrets, private paths, and personal data.
+          required: true

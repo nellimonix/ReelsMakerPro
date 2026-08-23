@@ -1,0 +1,96 @@
+name: EXE or build problem
+description: Report startup, packaging, dependency, or release asset failures.
+title: "[Build]: "
+labels:
+  - bug
+  - area:packaging
+  - needs-triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form when an EXE does not start, Windows blocks it, an external tool is missing, or a local/release build fails.
+
+  - type: dropdown
+    id: source
+    attributes:
+      label: What are you running?
+      options:
+        - Official GitHub Release EXE
+        - GitHub Actions artifact
+        - Locally built EXE
+        - Python source code
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version, tag, or commit
+      placeholder: "Example: 1.1.4 or 6af1ef2"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: variant
+    attributes:
+      label: Build variant
+      options:
+        - packed
+        - external
+        - debug_packed
+        - debug_external
+        - Source code
+        - Unknown
+    validations:
+      required: true
+
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and architecture
+      placeholder: "Example: Windows 11 24H2 x64"
+    validations:
+      required: true
+
+  - type: textarea
+    id: tools
+    attributes:
+      label: External tool versions
+      description: Required for external and source runs.
+      placeholder: |
+        ffmpeg -version
+        ffprobe -version
+        yt-dlp --version
+
+  - type: textarea
+    id: command
+    attributes:
+      label: Build or launch command
+      render: powershell
+
+  - type: textarea
+    id: error
+    attributes:
+      label: Complete error output
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Include SmartScreen or antivirus messages, screenshots, and any relevant environment differences.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-submission checks
+      options:
+        - label: I downloaded the file from the official repository or built it from this repository.
+          required: true
+        - label: I searched existing issues for a duplicate.
+          required: true
+        - label: I removed credentials, tokens, private paths, and personal data from the output.
+          required: true

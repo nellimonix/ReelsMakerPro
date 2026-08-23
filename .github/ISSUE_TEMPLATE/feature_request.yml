@@ -1,0 +1,68 @@
+name: Feature request
+description: Suggest an improvement or a new capability.
+title: "[Feature]: "
+labels:
+  - enhancement
+  - needs-triage
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Video processing / FFmpeg
+        - Whisper / subtitles
+        - Video download / yt-dlp
+        - YouTube upload / OAuth
+        - User interface
+        - Packaging / releases
+        - Documentation
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+      description: Describe the user problem or limitation rather than only the requested control or button.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+
+  - type: textarea
+    id: examples
+    attributes:
+      label: Examples or mockups
+      description: Add screenshots, sample workflows, or links that clarify the request.
+
+  - type: dropdown
+    id: contribution
+    attributes:
+      label: Contribution
+      options:
+        - I can implement this change
+        - I can help test this change
+        - I can provide sample files or UX feedback
+        - I cannot contribute code right now
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-submission checks
+      options:
+        - label: I searched existing issues and Discussions for a similar request.
+          required: true
