@@ -90,14 +90,16 @@ try {
         throw "Build output is unexpectedly small: $($executable.Length) bytes"
     }
 
-    $archiveListing = & pyi-archive_viewer -l $executablePath 2>&1
+    $archiveListing = & pyi-archive_viewer --list --brief $executablePath 2>&1
     if ($LASTEXITCODE -ne 0) {
         throw "Unable to inspect PyInstaller archive: $executablePath"
     }
-    if (($archiveListing -join "`n") -notmatch 'torch[\\/]lib[\\/]c10\.dll') {
+    $c10ArchiveEntry = $archiveListing | Where-Object { $_ -match 'torch[\\/]lib[\\/]c10\.dll' } | Select-Object -First 1
+    if (-not $c10ArchiveEntry) {
         throw 'PyTorch c10.dll is missing from the packaged application'
     }
 
+    Write-Host "Verified archive entry: $($c10ArchiveEntry.Trim())"
     Write-Host "Built $executablePath ($($executable.Length) bytes)"
 }
 finally {
