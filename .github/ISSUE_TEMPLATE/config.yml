@@ -3,6 +3,3 @@ contact_links:
   - name: Questions and support
     url: https://github.com/nellimonix/ReelsMakerPro/discussions
     about: Ask usage and setup questions in GitHub Discussions.
-  - name: Security vulnerability
-    url: https://github.com/nellimonix/ReelsMakerPro/security/advisories/new
-    about: Report vulnerabilities privately. Do not disclose secrets or vulnerabilities in a public issue.
