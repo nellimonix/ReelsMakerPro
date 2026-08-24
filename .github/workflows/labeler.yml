@@ -19,4 +19,4 @@ jobs:
 
     steps:
       - name: Apply labels
-        uses: actions/labeler@v6
+        uses: actions/labeler@v7
